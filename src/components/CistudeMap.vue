@@ -22,6 +22,7 @@ import {
 } from 'src/map/config';
 import { CrossMarker } from 'src/map/CrossMarker';
 import { popupHtml } from 'src/map/popup';
+import { retryFailedTiles } from 'src/map/retryFailedTiles';
 import { useMapHash } from 'src/map/useMapHash';
 import type { LayerVisibility } from 'components/LayerPanel.vue';
 
@@ -64,6 +65,7 @@ onMounted(() => {
     maxZoom: MAX_ZOOM,
     attribution: BASEMAP.attribution,
   });
+  retryFailedTiles(basemap);
 
   // Les deux couches sont dessinées dans un seul canvas, celui que Leaflet crée par défaut
   // (preferCanvas). Avec un canvas par couche, celui du dessus recouvrirait toute la carte et
