@@ -41,6 +41,7 @@ let map: L.Map | null = null;
 let layers: Record<keyof LayerVisibility, L.Layer> | null = null;
 let communesLayer: L.GeoJSON | null = null;
 let stopHash: (() => void) | null = null;
+let resizeObserver: ResizeObserver | null = null;
 
 function communeFillOpacity(): number {
   return props.visibility.basemap
@@ -107,6 +108,11 @@ onMounted(() => {
   const hash = useMapHash(map);
   if (!hash.applied) map.fitBounds(INITIAL_BOUNDS);
   stopHash = hash.stop;
+
+  // La zone de carte change de taille sans que la fenêtre change forcément (en-tête et
+  // pied de page qui changent entre mobile et ordinateur) : Leaflet doit le savoir.
+  resizeObserver = new ResizeObserver(() => map?.invalidateSize());
+  resizeObserver.observe(container.value);
 });
 
 function applyVisibility() {
@@ -128,6 +134,7 @@ function applyVisibility() {
 watch(() => props.visibility, applyVisibility, { deep: true });
 
 onBeforeUnmount(() => {
+  resizeObserver?.disconnect();
   stopHash?.();
   map?.remove();
   map = null;

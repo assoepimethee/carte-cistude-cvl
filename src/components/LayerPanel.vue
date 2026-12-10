@@ -83,10 +83,13 @@ const open = ref(false);
   top: 10px;
   right: 10px;
   z-index: 1000; /* au-dessus des panes Leaflet */
+  /* Ne déborde pas de la zone de carte, entre l'en-tête et le pied de page. */
+  max-height: calc(100% - 20px);
+  display: flex;
 }
 .layer-card {
   width: 290px;
-  max-height: calc(100vh - 100px);
+  max-height: 100%;
   display: flex;
   flex-direction: column;
 }
