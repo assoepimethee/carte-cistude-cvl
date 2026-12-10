@@ -11,3 +11,9 @@ CLAUDE.local.md
 
 # Serena (Claude MCP tooling)
 .serena/
+
+# Node / Quasar
+node_modules/
+dist/
+.quasar/
+.DS_Store
