@@ -5,8 +5,10 @@
       <q-toolbar v-if="isMobile" class="mobile-toolbar">
         <img :src="logoUrl" alt="Logo de l'association Épiméthée" class="logo-small" />
         <q-toolbar-title class="mobile-title">
-          <div class="mobile-title-main">Cistude d'Europe</div>
-          <div class="mobile-title-sub">Centre-Val de Loire</div>
+          <h1 class="mobile-title-h1">
+            <span class="mobile-title-main">Cistude d'Europe </span>
+            <span class="mobile-title-sub">Centre-Val de Loire</span>
+          </h1>
         </q-toolbar-title>
         <a :href="PNA.url" target="_blank" rel="noopener" class="pna-link" :aria-label="PNA.label">
           <img :src="pnaBadgeUrl" alt="Logo PNA" class="pna-badge pna-badge--small" />
@@ -47,7 +49,7 @@
               :icon="mdiFacebook"
               aria-label="Page Facebook de l'association"
             />
-            <div class="map-title">Carte de la Cistude d'Europe<br />en Centre-Val de Loire</div>
+            <h1 class="map-title">Carte de la Cistude d'Europe <br />en Centre-Val de Loire</h1>
           </div>
 
           <a :href="PNA.url" target="_blank" rel="noopener" class="pna-link" :aria-label="PNA.label">
@@ -165,11 +167,14 @@ function openLegal() {
 </script>
 
 <style scoped>
-/* Couleurs relevées sur le site de l'association. */
+/*
+ * Bandeau vert foncé : texte blanc à 6,4:1 (WCAG AA). Le vert clair du site de l'association
+ * (#72b886) ne donnait que 2,4:1 avec du blanc et 2,7:1 avec le vert du slogan.
+ */
 .site-header {
-  background: #72b886;
-  color: #1f5a1f;
-  border-bottom: 1px solid #5a9c6c;
+  background: #2e6b3f;
+  color: #fff;
+  border-bottom: 1px solid #1f4d2c;
 }
 .header-inner {
   max-width: 1100px;
@@ -177,18 +182,22 @@ function openLegal() {
   padding: 6px 16px;
   gap: 16px;
 }
+/* Le logo Épiméthée, vert foncé, est posé sur une tuile blanche pour rester visible. */
 .logo {
   display: block;
-  height: 72px;
+  height: 64px;
   width: auto;
+  padding: 4px 8px;
+  box-sizing: content-box;
+  background: #fff;
+  border-radius: 10px;
 }
 .slogan {
   font-family: 'Playfair Display', Georgia, serif;
   font-style: italic;
   font-weight: 700;
-  color: #2f6b2a;
+  color: #fff;
   line-height: 1.1;
-  text-shadow: 0 0 2px #fff, 1px 1px 2px rgba(255, 255, 255, 0.8);
 }
 .slogan-big {
   font-size: 1.55rem;
@@ -227,11 +236,15 @@ function openLegal() {
   height: 36px;
   margin-right: 6px;
 }
+/* Anneau blanc : le bleu Facebook se détache mal du vert foncé. */
 .facebook {
   background: #3b5998;
   color: #fff;
+  box-shadow: 0 0 0 2px #fff;
 }
 .map-title {
+  margin: 0;
+  letter-spacing: normal;
   text-align: right;
   font-size: 0.85rem;
   font-weight: 600;
@@ -244,7 +257,7 @@ function openLegal() {
     gap: 12px;
   }
   .header-inner .logo {
-    height: 60px;
+    height: 54px;
   }
   .slogan-big {
     font-size: 1.2rem;
@@ -276,26 +289,39 @@ function openLegal() {
 }
 .logo-small {
   display: block;
-  height: 34px;
+  height: 30px;
   width: auto;
+  padding: 2px 4px;
+  box-sizing: content-box;
+  background: #fff;
+  border-radius: 6px;
 }
 .mobile-title {
   padding-left: 10px;
   line-height: 1.1;
+}
+.mobile-title-h1 {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: normal;
+  font-weight: inherit;
+}
+.mobile-title-main,
+.mobile-title-sub {
+  display: block;
 }
 .mobile-title-main {
   font-family: 'Playfair Display', Georgia, serif;
   font-style: italic;
   font-weight: 700;
   font-size: 1.15rem;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 .mobile-title-sub {
   font-size: 0.75rem;
-  opacity: 0.95;
 }
 .drawer-head {
-  background: #72b886;
+  background: #2e6b3f;
 }
 .drawer-head .slogan-small {
   font-size: 0.95rem;
