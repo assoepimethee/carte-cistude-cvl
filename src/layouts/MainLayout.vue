@@ -8,13 +8,23 @@
           <div class="mobile-title-main">Cistude d'Europe</div>
           <div class="mobile-title-sub">Centre-Val de Loire</div>
         </q-toolbar-title>
+        <a :href="PNA.url" target="_blank" rel="noopener" class="pna-link" :aria-label="PNA.label">
+          <img :src="pnaBadgeUrl" alt="Logo PNA" class="pna-badge pna-badge--small" />
+        </a>
         <q-btn flat round dense icon="menu" aria-label="Ouvrir le menu" @click="drawerOpen = true" />
       </q-toolbar>
 
       <!-- Ordinateur : logo, slogan de l'association et titre de la carte -->
       <div v-else class="header-inner row no-wrap items-center">
-        <a :href="ASSOCIATION.url" target="_blank" rel="noopener" class="logo-link" title="Site de l'association Épiméthée">
+        <a
+          :href="ASSOCIATION.url"
+          target="_blank"
+          rel="noopener"
+          class="logo-link"
+          aria-label="Site de l'association Épiméthée (nouvel onglet)"
+        >
           <img :src="logoUrl" alt="Logo de l'association Épiméthée" class="logo" />
+          <q-tooltip anchor="bottom middle" self="top left">Site de l'association Épiméthée</q-tooltip>
         </a>
 
         <div class="slogan col text-center">
@@ -23,19 +33,27 @@
           <div class="slogan-big">Biologie de la Conservation</div>
         </div>
 
-        <div class="header-right column items-end">
-          <q-btn
-            :href="ASSOCIATION.facebook"
-            target="_blank"
-            rel="noopener"
-            round
-            dense
-            unelevated
-            class="facebook"
-            :icon="mdiFacebook"
-            aria-label="Page Facebook de l'association"
-          />
-          <div class="map-title">Carte de la Cistude d'Europe<br />en Centre-Val de Loire</div>
+        <!-- Facebook, titre de la carte et logo PNA, alignés à droite -->
+        <div class="header-end row no-wrap items-center">
+          <div class="header-right column items-end">
+            <q-btn
+              :href="ASSOCIATION.facebook"
+              target="_blank"
+              rel="noopener"
+              round
+              dense
+              unelevated
+              class="facebook"
+              :icon="mdiFacebook"
+              aria-label="Page Facebook de l'association"
+            />
+            <div class="map-title">Carte de la Cistude d'Europe<br />en Centre-Val de Loire</div>
+          </div>
+
+          <a :href="PNA.url" target="_blank" rel="noopener" class="pna-link" :aria-label="PNA.label">
+            <img :src="pnaBadgeUrl" alt="Logo PNA" class="pna-badge" />
+            <q-tooltip anchor="bottom middle" self="top right">{{ PNA.title }}</q-tooltip>
+          </a>
         </div>
       </div>
     </q-header>
@@ -63,6 +81,11 @@
           <q-item-section>Mentions légales</q-item-section>
         </q-item>
       </q-list>
+      <q-separator spaced />
+      <a :href="PNA.url" target="_blank" rel="noopener" class="drawer-pna column items-center" :aria-label="PNA.label">
+        <div class="drawer-pna-label">Dans le cadre des PNA</div>
+        <img :src="pnaLogoUrl" :alt="PNA.title" class="drawer-pna-logo" />
+      </a>
     </q-drawer>
 
     <!-- Mentions légales : pied de page sur ordinateur, fenêtre modale sur mobile -->
@@ -97,6 +120,8 @@ import { useQuasar } from 'quasar';
 import { mdiFacebook } from '@quasar/extras/mdi-v7';
 import '@fontsource/playfair-display/700-italic.css';
 import logoUrl from 'src/assets/logo-epimethee.png';
+import pnaBadgeUrl from 'src/assets/logo-pna-badge.jpg';
+import pnaLogoUrl from 'src/assets/logo-pna.jpg';
 
 defineOptions({ name: 'MainLayout' });
 
@@ -106,6 +131,13 @@ const ASSOCIATION = {
   facebook: 'https://www.facebook.com/asso.epimethee/',
   address: '1, le Gué de Laveau - 36370 Prissac',
   siret: '802 649 590 00022',
+};
+
+/** Plans nationaux d'actions (PNA) en Centre-Val de Loire, dont relève la cistude. */
+const PNA = {
+  url: 'https://www.centre-val-de-loire.developpement-durable.gouv.fr/plan-national-d-action-pna-des-especes-r739.html',
+  title: "Plans nationaux d'actions en faveur des espèces menacées – Centre-Val de Loire",
+  label: "Plans nationaux d'actions en Centre-Val de Loire (nouvel onglet)",
 };
 
 /** Texte des mentions légales, partagé par le pied de page et la fenêtre modale. */
@@ -164,9 +196,36 @@ function openLegal() {
 .slogan-small {
   font-size: 1.05rem;
 }
+.header-end {
+  gap: 14px;
+  margin-left: auto;
+}
 .header-right {
   gap: 6px;
-  margin-left: auto;
+}
+/* Logo PNA : pastille ronde (le cercle du logo, recadré dans logo-pna-badge.jpg). */
+.pna-link {
+  display: block;
+  flex: none;
+  border-radius: 50%;
+  transition: transform 0.15s ease;
+}
+.pna-link:hover,
+.pna-link:focus-visible {
+  transform: scale(1.05);
+}
+.pna-badge {
+  display: block;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px #fff, 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+.pna-badge--small {
+  width: 36px;
+  height: 36px;
+  margin-right: 6px;
 }
 .facebook {
   background: #3b5998;
@@ -178,6 +237,28 @@ function openLegal() {
   font-weight: 600;
   line-height: 1.2;
   color: #fff;
+}
+/* Tablette : en-tête plus compact pour que le slogan tienne à côté des deux logos. */
+@media (max-width: 1023px) {
+  .header-inner {
+    gap: 12px;
+  }
+  .header-inner .logo {
+    height: 60px;
+  }
+  .slogan-big {
+    font-size: 1.2rem;
+  }
+  .slogan-small {
+    font-size: 0.9rem;
+  }
+  .map-title {
+    font-size: 0.75rem;
+  }
+  .header-end .pna-badge {
+    width: 64px;
+    height: 64px;
+  }
 }
 .site-footer {
   background: #fff;
@@ -218,6 +299,21 @@ function openLegal() {
 }
 .drawer-head .slogan-small {
   font-size: 0.95rem;
+}
+.drawer-pna {
+  padding: 4px 20px 20px;
+  text-decoration: none;
+}
+.drawer-pna-label {
+  font-size: 0.75rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+.drawer-pna-logo {
+  width: 170px;
+  height: auto;
 }
 .legal-card {
   width: 100%;
